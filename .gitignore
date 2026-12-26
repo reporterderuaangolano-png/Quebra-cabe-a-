@@ -1,9 +1,0 @@
-node_modules/
-www/
-dist/
-android/
-ios/
-electron-dist/
-release/
-.DS_Store
-.env
