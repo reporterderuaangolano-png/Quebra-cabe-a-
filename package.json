@@ -1,0 +1,43 @@
+{
+  "name": "quebra-cabeca-angola",
+  "version": "1.2.1",
+  "private": true,
+  "description": "Jogo de quebra-cabeça angolano com 410 ilustrações, galeria, níveis, recordes locais e suporte offline.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
+    "build": "vite build --outDir www",
+    "preview": "vite preview --host 0.0.0.0 --outDir www",
+    "serve": "node server.mjs",
+    "test": "node tests/run.mjs",
+    "test:assets": "node tests/assets.mjs",
+    "test:config": "node tests/config.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "cap:sync": "npm run build && cap sync",
+    "android:setup": "cap add android",
+    "android:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "ios:setup": "cap add ios",
+    "ios:sync": "npm run cap:sync",
+    "desktop": "electron .",
+    "package:desktop": "npm run build && electron-builder",
+    "make:icons": "node scripts/make-icons.mjs",
+    "test:all": "npm test && npm run preflight",
+    "clean": "node -e \"for (const p of ['www','release']) require('node:fs').rmSync(p,{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.4.1"
+  },
+  "main": "electron/main.cjs"
+}

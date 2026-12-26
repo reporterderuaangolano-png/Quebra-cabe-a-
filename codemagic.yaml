@@ -1,0 +1,23 @@
+workflows:
+  android-debug:
+    name: Quebra-Cabeça Angola - Android APK
+    max_build_duration: 60
+    environment:
+      node: 22
+      java: 17
+    scripts:
+      - name: Instalar dependências
+        script: npm install --no-audit --no-fund
+      - name: Testar projecto
+        script: npm test
+      - name: Construir aplicação web
+        script: npm run build
+      - name: Preparar plataforma Android
+        script: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+      - name: Compilar APK de depuração
+        script: cd android && ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
+      - www/**
